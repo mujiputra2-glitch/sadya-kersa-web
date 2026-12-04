@@ -219,6 +219,30 @@ p { margin: 0; text-wrap: pretty; }
   .item dl > :nth-child(n+3) { display: none; }
 }
 
+/* ---------- price lists: Nugi's PDF catalogues as a filed list, the same ruled rows as the figures above.
+   To add or replace one (4 Dec 2026): copy the PDF into assets under a NEW name (-v2, -v3: the CDN keeps old
+   bytes under an old name), add or edit its <li>, then publish. ---------- */
+.harga { padding-block: clamp(72px, 10vw, 128px); border-bottom: 1px solid var(--line); }
+.harga__grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.harga__grid h2 { max-width: 13ch; }
+.harga__grid .lead { margin-top: 18px; }
+.harga__note { margin-top: 18px; font-size: .95rem; color: var(--ink-soft); max-width: 28rem; }
+.docs { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.docs li { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr) auto; gap: 6px 20px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.docs h3 { font-size: 1.15rem; }
+.docs p { margin-top: 4px; color: var(--ink-soft); font-size: .95rem; }
+.docs .docs__n { margin: 0; font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em; color: var(--brand); font-variant-numeric: tabular-nums; line-height: 1; }
+.docs__n small { display: block; margin-top: 6px; font-size: .8rem; font-weight: 600; letter-spacing: 0; color: var(--ink-soft); }
+@media (min-width: 761px) { .harga__grid > :first-child { position: sticky; top: 40px; } }
+.docs__meta { display: block; margin-top: 4px; font-size: .82rem; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.docs__open { min-height: 44px; padding: 0 16px; gap: 8px; font-size: .95rem; white-space: nowrap; color: var(--brand); }
+.docs__open svg { width: 18px; height: 18px; }
+@media (max-width: 760px) {
+  .harga__grid { grid-template-columns: minmax(0, 1fr); }
+  .docs li { grid-template-columns: 4.4rem minmax(0, 1fr); align-items: start; }
+  .docs__open { grid-column: 2; justify-self: start; margin-top: 8px; }
+}
+
 /* ---------- the peak: an order watched on the phone ---------- */
 .js .pin { height: 430vh; }
 .pin__stage { padding-block: 72px; }
@@ -542,9 +566,26 @@ html.quote-open, html.quote-open body { overflow: hidden; }
         </article>
       </div>
       <div class="wrap pan__foot">
-        <p>Bisa dipesan lewat SIPLah atau langsung ke tim kami. Barang lain di luar daftar ini? <a href="https://wa.me/6281210472615?text=Halo%20Sadya%20Kersa%2C%20saya%20ingin%20minta%20penawaran%20untuk%20sekolah%20kami." target="_blank" rel="noopener" data-quote="Lainnya">Minta penawaran</a>.</p>
+        <p>Bisa dipesan lewat SIPLah atau langsung ke tim kami. Harga per barang ada di <a href="#daftar-harga">katalog PDF</a>. Barang lain di luar daftar ini? <a href="https://wa.me/6281210472615?text=Halo%20Sadya%20Kersa%2C%20saya%20ingin%20minta%20penawaran%20untuk%20sekolah%20kami." target="_blank" rel="noopener" data-quote="Lainnya">Minta penawaran</a>.</p>
         <a class="btn btn--line on-paper pan__siplah" href="#" target="_blank" rel="noopener" data-siplah hidden>Buka toko kami di SIPLah Toko Ladang</a>
       </div>
+    </div>
+  </section>
+
+  <section class="sec sec--white harga" id="daftar-harga" aria-labelledby="harga-h">
+    <div class="wrap harga__grid">
+      <div data-in>
+        <h2 id="harga-h">Katalog dan daftar harga 2027.</h2>
+        <p class="lead">Foto, ukuran, dan harga per barang. Buka di HP, atau unduh untuk dikirim ke bendahara dan kepala sekolah.</p>
+        <p class="harga__note">Harga bisa berubah. Untuk harga terbaru, jumlah besar, atau logo sekolah, <a href="https://wa.me/6281210472615?text=Halo%20Sadya%20Kersa%2C%20saya%20ingin%20minta%20penawaran%20untuk%20sekolah%20kami." target="_blank" rel="noopener" data-quote="">minta penawaran</a> ke tim kami.</p>
+      </div>
+      <ol class="docs">
+        <li data-in><p class="docs__n">5<small>set</small></p><div><h3>Bangku dan kursi siswa</h3><p>Seri SK 001 sampai SK 005: meja dan kursi per set, lengkap dengan ukuran.</p><span class="docs__meta">PDF, 2 halaman, 238 KB</span></div><a class="btn btn--line on-paper docs__open" href="assets/katalog-bangku-kursi-siswa-v1.pdf" target="_blank" rel="noopener" aria-label="Buka katalog Bangku dan kursi siswa, PDF 2 halaman"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Buka PDF</a></li>
+        <li data-in style="--d:70ms"><p class="docs__n">11<small>jenis</small></p><div><h3>Map rapor dan sampul ijazah</h3><p>Bahan ASE kulit imitasi atau sablon, bisa memakai logo dan nama sekolah.</p><span class="docs__meta">PDF, 2 halaman, 133 KB</span></div><a class="btn btn--line on-paper docs__open" href="assets/katalog-map-rapor-ijazah-2027-v1.pdf" target="_blank" rel="noopener" aria-label="Buka katalog Map rapor dan sampul ijazah, PDF 2 halaman"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Buka PDF</a></li>
+        <li data-in style="--d:140ms"><p class="docs__n">24<small>barang</small></p><div><h3>Perlengkapan olahraga</h3><p>Bola, net, raket, matras senam, stopwatch, sampai kotak P3K, dengan merek.</p><span class="docs__meta">PDF, 2 halaman, 211 KB</span></div><a class="btn btn--line on-paper docs__open" href="assets/katalog-olahraga-2027-v1.pdf" target="_blank" rel="noopener" aria-label="Buka katalog Perlengkapan olahraga, PDF 2 halaman"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Buka PDF</a></li>
+        <li data-in style="--d:210ms"><p class="docs__n">27<small>model</small></p><div><h3>Kursi kantor</h3><p>Foto dan harga tiap model, dengan status stok: ready stok atau pre order.</p><span class="docs__meta">PDF, 3 halaman, 1,0 MB</span></div><a class="btn btn--line on-paper docs__open" href="assets/katalog-kursi-kantor-2027-v1.pdf" target="_blank" rel="noopener" aria-label="Buka katalog Kursi kantor, PDF 3 halaman"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Buka PDF</a></li>
+        <li data-in style="--d:280ms"><p class="docs__n">53<small>model</small></p><div><h3>Meja kantor</h3><p>Ukuran, warna, dan finishing tiap model, dari meja 80 cm sampai 160 cm.</p><span class="docs__meta">PDF, 5 halaman, 515 KB</span></div><a class="btn btn--line on-paper docs__open" href="assets/katalog-meja-kantor-2027-v1.pdf" target="_blank" rel="noopener" aria-label="Buka katalog Meja kantor, PDF 5 halaman"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Buka PDF</a></li>
+      </ol>
     </div>
   </section>
 
@@ -634,6 +675,7 @@ html.quote-open, html.quote-open body { overflow: hidden; }
         <ol class="sj__rows">
           <li><a href="#angka">Sekolah mitra<i>terkirim</i></a></li>
           <li><a href="#katalog">Yang bisa dipesan<i>terkirim</i></a></li>
+          <li><a href="#daftar-harga">Katalog dan harga<i>terkirim</i></a></li>
           <li><a href="#pantau">Pantau pesanan<i>terkirim</i></a></li>
           <li><a href="#cara">Cara kerja<i>terkirim</i></a></li>
           <li><a href="#investor">Untuk investor<i>terkirim</i></a></li>
